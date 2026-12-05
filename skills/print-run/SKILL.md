@@ -88,10 +88,11 @@ empty plate (2026-09-30): the judge answered `unsure`, not `failure`, for a part
 
 ## Power
 
-The printer's plug is a Home Assistant switch (see `reference.md`):
+The printer's plug is a Home Assistant switch (see `reference.md`). Run it under any `op://` resolver,
+such as `op run`:
 
 ```bash
-vwrun run --env-file ~/.config/impression-3d/printer.env -- sh -c '
+op run --env-file ~/.config/impression-3d/printer.env -- sh -c '
 curl -s -X POST -H "Authorization: Bearer $HA_TOKEN" -H "Content-Type: application/json" \
   -d "{\"entity_id\":\"switch.bureau_imprimante_3d_socket_1\"}" "$HA_URL/api/services/switch/turn_off"'   # or turn_on
 ```
