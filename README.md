@@ -35,10 +35,11 @@ AD5M_CHECK_CODE=<LAN-mode code from the touchscreen, lowercase>
 ```
 
 Any value may be a secret reference instead (`op://Dev/env-impression-3d/AD5M_CHECK_CODE`), so the
-laptop keeps no secret on disk. Run the scripts under `vwrun`, which resolves the references first:
+laptop keeps no secret on disk. Run the scripts under any `op://` resolver, such as `op run`, which
+resolves the references first:
 
 ```bash
-vwrun run --env-file ~/.config/impression-3d/printer.env -- .venv/bin/python scripts/printer.py status
+op run --env-file ~/.config/impression-3d/printer.env -- .venv/bin/python scripts/printer.py status
 ```
 
 ## Not done yet
